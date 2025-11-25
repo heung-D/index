@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-orange - 편지로 연결되고, 오렌지나무 캘린더로 준비하는 180일</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', sans-serif;
+            background: #FFFFFF;
+            color: #000000;
+            overflow-x: hidden;
+        }
+
+        /* 실시간 카운터 배너 */
+        .live-counter-section {
+            background: linear-gradient(135deg, #FF9500, #FF6B35);
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+        }
+
+        .live-counter-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .counter-number {
+            font-size: 48px;
+            font-weight: 900;
+            display: inline-block;
+            margin: 0 8px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* 헤더 */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 1px solid #E8E8E8;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FF9500, #FF6B35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .main-nav a:hover {
+            color: #FF9500;
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-login {
+            padding: 8px 20px;
+            background: transparent;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-login:hover {
+            border-color: #FF9500;
+            color: #FF9500;
+        }
+
+        .btn-signup {
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #FF9500, #FF6B35);
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 149, 0, 0.4);
+        }
+
+        /* 히어로 섹션 (카운트다운) */
+        .hero-section {
+            background: linear-gradient(180deg, #fff5eb 0%, #ffffff 100%);
+            padding: 100px 40px;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .countdown-number {
+            font-size: 160px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FF9500, #FF6B35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin: 20px 0;
+        }
+
+        .countdown-text {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+        }
+
+        .countdown-subtext {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 60px;
+            font-style: italic;
+        }
+
+        /* CTA 그룹 */
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .cta-card {
+            background: white;
+            border: 2px solid #E8E8E8;
+            border-radius: 20px;
+            padding: 40px;
+            width: 280px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #FF9500, #FF6B35);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 0;
+        }
+
+        .cta-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .cta-card:hover {
+            border-color: #FF9500;
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(255, 149, 0, 0.25);
+        }
+
+        .cta-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .cta-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+
+        .cta-desc {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .cta-highlight {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 4px 12px;
+            background: #fff5eb;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #FF9500;
+        }
+
+        /* 편지의 힘 섹션 */
+        .letter-power-section {
+            padding: 100px 40px;
+            background: white;
+        }
+
+        .section-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 60px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 50px 30px;
+            text-align: center;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .stat-card:hover {
+            border-color: #FF9500;
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(255, 149, 0, 0.15);
+        }
+
+        .stat-number {
+            font-size: 56px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FF9500, #FF6B35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .stat-label {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .stat-desc {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* 한마디 갤러리 */
+        .messages-section {
+            padding: 100px 40px;
+            background: #fff5eb;
+        }
+
+        .messages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .message-card {
+            background: linear-gradient(135deg, #FF9500, #FF6B35);
+            color: white;
+            padding: 50px 30px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .message-card:hover {
+            transform: scale(1.03);
+        }
+
+        .message-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 100px;
+            opacity: 0.15;
+            font-family: Georgia, serif;
+        }
+
+        /* 변호사 가치 섹션 */
+        .lawyer-value-section {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .value-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(255, 149, 0, 0.2);
+            border-radius: 20px;
+            color: #ffb347;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .value-highlight {
+            font-size: 64px;
+            font-weight: 900;
+            margin: 30px 0;
+            line-height: 1.2;
+        }
+
+        .value-highlight .price {
+            color: #FF9500;
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+
+        .value-highlight .new-price {
+            color: #FFD700;
+        }
+
+        .value-features {
+            max-width: 900px;
+            margin: 60px auto 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .value-feature {
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 149, 0, 0.2);
+            text-align: left;
+        }
+
+        .value-feature h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #FF9500;
+        }
+
+        .value-feature p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        /* Life Orbit 소개 섹션 */
+        .orbit-showcase {
+            padding: 100px 40px;
+            background: white;
+        }
+
+        .orbit-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .orbit-badge {
+            display: inline-block;
+            padding: 10px 24px;
+            background: linear-gradient(135deg, #FF9500, #FF6B35);
+            border-radius: 25px;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(255, 149, 0, 0.3);
+        }
+
+        .orbit-demo {
+            background: linear-gradient(180deg, #fff5eb 0%, #ffffff 100%);
+            border-radius: 24px;
+            padding: 60px;
+            border: 2px solid #FFD1A0;
+            margin-top: 60px;
+        }
+
+        .demo-input-group {
+            max-width: 600px;
+            margin: 0 auto 60px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .demo-input {
+            flex: 1;
+            padding: 18px 24px;
+            border: 2px solid #FFD1A0;
+            background: white;
+            border-radius: 12px;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .demo-input::placeholder {
+            color: #999;
+        }
+
+        .demo-button {
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #FF9500, #FF6B35);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 149, 0, 0.4);
+        }
+
+        .orbit-visual {
+            width: 500px;
+            height: 500px;
+            margin: 0 auto;
+            position: relative;
+            background: radial-gradient(circle, rgba(255, 149, 0, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .orbit-ring {
+            position: absolute;
+            border: 2px dashed rgba(255, 149, 0, 0.3);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .ring-1 { width: 140px; height: 140px; border-color: #ef4444; }
+        .ring-2 { width: 220px; height: 220px; border-color: #f59e0b; }
+        .ring-3 { width: 300px; height: 300px; border-color: #3b82f6; }
+        .ring-4 { width: 380px; height: 380px; border-color: #10b981; }
+
+        .orbit-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .orbit-center-text {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 5px;
+        }
+
+        .orbit-center-label {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        .orbit-dot {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: #FF9500;
+            border: 3px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255, 149, 0, 0.6);
+            animation: orbitPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes orbitPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.3); opacity: 0.7; }
+        }
+
+        /* 오렌지 나무 아이콘들 */
+        .orange-tree {
+            position: absolute;
+            font-size: 24px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .feature-insight {
+            margin-top: 50px;
+            padding: 35px;
+            background: linear-gradient(135deg, rgba(255, 149, 0, 0.1), rgba(255, 107, 53, 0.1));
+            border-radius: 16px;
+            border-left: 4px solid #FF9500;
+            text-align: center;
+        }
+
+        .feature-insight p {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 스토리 섹션 */
+        .story-section {
+            padding: 100px 40px;
+            background: #fff5eb;
+        }
+
+        .story-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .story-text h2 {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            line-height: 1.4;
+            color: #1a1a1a;
+        }
+
+        .story-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .story-quote {
+            margin-top: 30px;
+            padding: 30px;
+            background: white;
+            border-left: 4px solid #FF9500;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(255, 149, 0, 0.1);
+        }
+
+        .story-quote p {
+            font-size: 20px;
+            font-style: italic;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .story-video {
+            background: linear-gradient(135deg, #FF9500, #FF6B35);
+            border-radius: 20px;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 12px 40px rgba(255, 149, 0, 0.3);
+        }
+
+        .story-video:hover {
+            transform: scale(1.03);
+            box-shadow: 0 16px 50px rgba(255, 149, 0, 0.4);
+        }
+
+        /* 통합 기능 섹션 */
+        .integrated-section {
+            padding: 100px 40px;
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 60px auto 0;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            border-color: #FF9500;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(255, 149, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 56px;
+            flex-shrink: 0;
+        }
+
+        .feature-content h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .feature-content p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* 최종 CTA */
+        .final-cta {
+            padding: 120px 40px;
+            background: linear-gradient(135deg, #FF9500 0%, #FF6B35 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 52px;
+            font-weight: 900;
+            margin-bottom: 25px;
+        }
+
+        .final-cta p {
+            font-size: 22px;
+            margin-bottom: 50px;
+            opacity: 0.95;
+        }
+
+        .final-cta-button {
+            padding: 22px 70px;
+            background: white;
+            color: #FF9500;
+            border: none;
+            border-radius: 14px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .final-cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #aaa;
+            padding: 60px 40px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            font-size: 14px;
+            color: #aaa;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* 반응형 */
+        @media (max-width: 1024px) {
+            .stats-grid,
+            .features-grid,
+            .value-features {
+                grid-template-columns: 1fr;
+            }
+
+            .story-content {
+                grid-template-columns: 1fr;
+            }
+
+            .countdown-number {
+                font-size: 120px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-nav {
+                display: none;
+            }
+
+            .countdown-number {
+                font-size: 80px;
+            }
+
+            .countdown-text {
+                font-size: 24px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .orbit-visual {
+                width: 350px;
+                height: 350px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .value-highlight {
+                font-size: 42px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 실시간 카운터 -->
+    <section class="live-counter-section">
+        <div class="live-counter-content">
+            지금 이 순간, <span class="counter-number" id="liveCounter">2,847</span>명이 편지를 쓰고 있습니다
+        </div>
+    </section>
+
+    <!-- 헤더 -->
+    <header>
+        <nav>
+            <div class="logo">
+                <span>🍊</span>
+                To-orange
+            </div>
+            <ul class="main-nav">
+                <li><a href="#letters">편지 쓰기</a></li>
+                <li><a href="#orbit">오렌지나무 캘린더</a></li>
+                <li><a href="#lawyer">변호사 연결</a></li>
+                <li><a href="#story">사용자 이야기</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="#login" class="btn-login">로그인</a>
+                <a href="#signup" class="btn-signup">무료 시작하기</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 히어로 섹션 (카운트다운) -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="countdown-number" id="countdownDays">273</div>
+            <div class="countdown-text">273일 후면, 다시 만날 수 있습니다</div>
+            <div class="countdown-subtext">끝이 있다는 것, 그것이 희망입니다</div>
+
+            <!-- 3가지 CTA -->
+            <div class="cta-group" id="letters">
+                <div class="cta-card">
+                    <div class="cta-icon">✉️</div>
+                    <div class="cta-title">일반 편지</div>
+                    <div class="cta-desc">마음을 담아 손으로 쓰는 편지</div>
+                    <div class="cta-highlight">검열 전 변호사 검토</div>
+                </div>
+                <div class="cta-card">
+                    <div class="cta-icon">🎤</div>
+                    <div class="cta-title">음성 편지</div>
+                    <div class="cta-desc">30초만 말하면 편지가 됩니다</div>
+                    <div class="cta-highlight">AI 자동 변환</div>
+                </div>
+                <div class="cta-card">
+                    <div class="cta-icon">⏰</div>
+                    <div class="cta-title">타임캡슐</div>
+                    <div class="cta-desc">출소하는 날 받는 특별한 편지</div>
+                    <div class="cta-highlight">D-day 자동 전달</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 편지의 힘 섹션 -->
+    <section class="letter-power-section">
+        <div class="section-container">
+            <h2 class="section-title">편지가 만드는 변화</h2>
+            <p class="section-subtitle">데이터로 증명된 편지의 힘</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">47%↓</div>
+                    <div class="stat-label">재범률 감소</div>
+                    <div class="stat-desc">법무부 교정통계연보 기반</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">62%↓</div>
+                    <div class="stat-label">우울증 감소</div>
+                    <div class="stat-desc">정기적 편지 교류 시</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">83%↑</div>
+                    <div class="stat-label">사회복귀율</div>
+                    <div class="stat-desc">가족 연락 유지자 대상</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 한마디 갤러리 -->
+    <section class="messages-section">
+        <div class="section-container">
+            <h2 class="section-title">혼자가 아닙니다</h2>
+            <p class="section-subtitle">수많은 사람들이 함께 마음을 전하고 있습니다</p>
+            
+            <div class="messages-grid">
+                <div class="message-card" style="background: linear-gradient(135deg, #FF6B6B, #FFD93D);">
+                    힘내
+                </div>
+                <div class="message-card" style="background: linear-gradient(135deg, #6BCB77, #81B29A);">
+                    사랑해
+                </div>
+                <div class="message-card" style="background: linear-gradient(135deg, #FF9500, #FF6B35);">
+                    기다릴게
+                </div>
+                <div class="message-card" style="background: linear-gradient(135deg, #E63946, #A8201A);">
+                    항상 응원해
+                </div>
+                <div class="message-card" style="background: linear-gradient(135deg, #06B6D4, #0891B2);">
+                    보고싶어
+                </div>
+                <div class="message-card" style="background: linear-gradient(135deg, #8B5CF6, #6D28D9);">
+                    잘 지내
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 변호사 가치 섹션 -->
+    <section class="lawyer-value-section" id="lawyer">
+        <div class="section-container">
+            <div class="value-badge">✨ To-orange 차별화</div>
+            <h2 class="section-title">변호사 수임료, 절반 가격에<br>그 이상의 가치를 드립니다</h2>
+            <p class="section-subtitle">왜냐고요? To-orange가 180일 함께하는 여정 시스템을 만들었거든요</p>
+            
+            <div class="value-highlight">
+                <div class="price">일반 법무법인 1,000만원</div>
+                <div class="new-price">→ To-orange 500만원</div>
+            </div>
+
+            <div class="value-features">
+                <div class="value-feature">
+                    <h3>📋 편지 사전 검토</h3>
+                    <p>교정시설 검열 전, 변호사가 먼저 내용을 확인합니다. 법적 문제 소지를 사전에 차단하고 원활한 소통을 보장합니다.</p>
+                </div>
+                <div class="value-feature">
+                    <h3>🌍 오렌지나무 캘린더</h3>
+                    <p>변호사가 사건 진행 현황을 직접 입력하고 트래킹합니다. 일정 하나 등록으로 180일 전체 여정이 자동 안내됩니다.</p>
+                </div>
+                <div class="value-feature">
+                    <h3>⚖️ 실시간 협업 시스템</h3>
+                    <p>같은 캘린더를 보며 변호사와 24시간 소통합니다. 서류 준비, 일정 조율, 전략 수립이 투명하게 진행됩니다.</p>
+                </div>
+                <div class="value-feature">
+                    <h3>💡 자연스러운 상담 유도</h3>
+                    <p>편지 쓰기와 캘린더를 사용하다 보면, 자연스럽게 법률 상담의 필요성을 느끼게 됩니다. 그때 연결해드립니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Life Orbit 소개 -->
+    <section class="orbit-showcase" id="orbit">
+        <div class="orbit-container">
+            <div style="text-align: center; margin-bottom: 30px;">
+                <div class="orbit-badge">🍊 세상에 단 하나뿐인 오렌지나무 궤도 캘린더</div>
+            </div>
+            <h2 class="section-title">일정 하나만 등록하면,<br>180일 전체 여정이 보입니다</h2>
+            <p class="section-subtitle">형사조사부터 재사회화까지 4단계 궤도로 시각화</p>
+            
+            <div class="orbit-demo">
+                <div class="demo-input-group">
+                    <input type="text" class="demo-input" placeholder="예: 1차 조사 날짜 2025.01.15" />
+                    <button class="demo-button">체험해보기</button>
+                </div>
+
+                <div class="orbit-visual">
+                    <div class="orbit-ring ring-1"></div>
+                    <div class="orbit-ring ring-2"></div>
+                    <div class="orbit-ring ring-3"></div>
+                    <div class="orbit-ring ring-4"></div>
+                    
+                    <div class="orbit-center">
+                        <div class="orbit-center-text">지금 단계</div>
+                        <div class="orbit-center-label">형사조사</div>
+                    </div>
+
+                    <!-- 오렌지 나무 아이콘 -->
+                    <div class="orange-tree" style="top: 15%; left: 60%; animation-delay: 0s;">🍊</div>
+                    <div class="orange-tree" style="top: 35%; right: 12%; animation-delay: 0.5s;">🍊</div>
+                    <div class="orange-tree" style="bottom: 20%; left: 18%; animation-delay: 1s;">🍊</div>
+                    <div class="orange-tree" style="bottom: 35%; right: 25%; animation-delay: 1.5s;">🍊</div>
+
+                    <div class="orbit-dot" style="top: 30%; left: 70%; animation-delay: 0s;"></div>
+                    <div class="orbit-dot" style="top: 50%; right: 15%; animation-delay: 0.5s;"></div>
+                    <div class="orbit-dot" style="bottom: 25%; left: 25%; animation-delay: 1s;"></div>
+                    <div class="orbit-dot" style="bottom: 40%; right: 30%; animation-delay: 1.5s;"></div>
+                </div>
+
+                <div class="feature-insight">
+                    <p>
+                        ✨ 이 일정 하나로, 앞으로 필요한 <strong>23개의 체크포인트</strong>가 자동으로 생성됩니다<br>
+                        각 단계별 필수 절차, 준비물, 가족이 도울 수 있는 일까지 변호사가 함께 관리합니다
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 스토리 섹션 -->
+    <section class="story-section" id="story">
+        <div class="story-content">
+            <div class="story-text">
+                <h2>3년간의 편지,<br>180일의 준비,<br>어제 만났어요</h2>
+                <p>1,095통의 편지를 주고받고, 오렌지나무 캘린더로 모든 절차를 준비한 어느 가족의 이야기입니다.</p>
+                <p>"변호사님이 편지도 검토해주시고, 캘린더에 모든 일정을 업데이트해주셔서 무엇을 해야 할지 항상 명확했어요."</p>
+                <div class="story-quote">
+                    <p>"편지가 있었기에 견딜 수 있었고, 오렌지나무 캘린더가 있었기에 준비할 수 있었어요. 그리고 변호사님이 함께해서 안심할 수 있었습니다."</p>
+                </div>
+            </div>
+            <div class="story-video">
+                ▶️
+            </div>
+        </div>
+    </section>
+
+    <!-- 통합 기능 섹션 -->
+    <section class="integrated-section">
+        <h2 class="section-title">편지로 연결되고, 캘린더로 준비하고,<br>변호사가 함께합니다</h2>
+        <p class="section-subtitle">To-orange만의 통합 지원 시스템</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">✉️</div>
+                <div class="feature-content">
+                    <h3>3가지 편지 방식</h3>
+                    <p>일반편지, 음성편지, 타임캡슐. 상황에 맞는 방식으로 마음을 전하세요. 모든 편지는 변호사가 검열 전 사전 검토합니다.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🍊</div>
+                <div class="feature-content">
+                    <h3>오렌지나무 궤도 캘린더</h3>
+                    <p>일정 하나만 등록하면 전체 여정이 자동 안내됩니다. 변호사가 직접 사건 진행 현황을 트래킹하여 투명하게 관리합니다.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚖️</div>
+                <div class="feature-content">
+                    <h3>절반 가격 변호사 수임</h3>
+                    <p>일반 법무법인 대비 50% 가격으로 180일 함께하는 여정 시스템을 제공합니다. 실시간 협업으로 더 나은 가치를 경험하세요.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍👩‍👧</div>
+                <div class="feature-content">
+                    <h3>가족 지원 가이드</h3>
+                    <p>각 단계별로 가족이 무엇을 도울 수 있는지 명확히 안내합니다. 편지로 마음을 나누고, 함께 준비하며 유대감을 유지할 수 있습니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 최종 CTA -->
+    <section class="final-cta">
+        <h2>180일의 여정, 지금 시작하세요</h2>
+        <p>첫 편지 작성과 일정 등록, 모두 무료입니다. 3분이면 충분합니다.</p>
+        <button class="final-cta-button">무료로 시작하기 →</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>To-orange</h4>
+                <p>법적 문제를 겪는 당사자와 가족을 위한<br>편지 서비스 + 절차 관리 + 변호사 연결 플랫폼</p>
+                <p style="margin-top: 20px;">
+                    대표: 홍길동<br>
+                    사업자등록번호: 123-45-67890<br>
+                    통신판매업신고: 2024-서울강남-12345
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4>서비스</h4>
+                <a href="#">편지 쓰기</a>
+                <a href="#">오렌지나무 캘린더</a>
+                <a href="#">변호사 연결</a>
+                <a href="#">가족 지원</a>
+            </div>
+            <div class="footer-section">
+                <h4>고객지원</h4>
+                <a href="#">공지사항</a>
+                <a href="#">FAQ</a>
+                <a href="#">1:1 문의</a>
+                <a href="#">이용가이드</a>
+            </div>
+            <div class="footer-section">
+                <h4>문의</h4>
+                <p>고객센터: 1588-0000<br>
+                평일 09:00 - 18:00<br>
+                (주말 및 공휴일 휴무)</p>
+                <p style="margin-top: 15px;">이메일: contact@to-orange.kr</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 To-orange. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // 실시간 카운터 애니메이션
+        function animateCounter() {
+            const counter = document.getElementById('liveCounter');
+            let count = 2847;
+            
+            setInterval(() => {
+                const change = Math.floor(Math.random() * 11) - 5;
+                count = Math.max(2000, Math.min(3500, count + change));
+                counter.textContent = count.toLocaleString();
+            }, 3000);
+        }
+
+        // 카운트다운 애니메이션
+        function updateCountdown() {
+            const countdownElement = document.getElementById('countdownDays');
+            const today = new Date();
+            const releaseDate = new Date(today.getTime() + (273 * 24 * 60 * 60 * 1000));
+            const daysLeft = Math.ceil((releaseDate - today) / (1000 * 60 * 60 * 24));
+            countdownElement.textContent = daysLeft;
+        }
+
+        window.addEventListener('load', () => {
+            animateCounter();
+            updateCountdown();
+        });
+
+        // 스크롤 애니메이션
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card, .message-card, .feature-card, .cta-card, .value-feature').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        document.querySelector('.demo-button').addEventListener('click', function() {
+            alert('실제 서비스에서는 오렌지나무 캘린더가 자동으로 생성됩니다!');
+        });
+    </script>
+</body>
+</html>
